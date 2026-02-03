@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Sekolah</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Jadwal Sekolah Ahmad</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Jadwal</th>
+                    <th>Hari</th>
+                    <th>Jam Awal</th>
+                    <th>Jam Akhir</th>
+                    <th>Kelas</th>
+                    <th>Guru</th>
+                    <th>Mata Pelajaran</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in jadwal %}
+                <tr>
+                    <td>{{ item.id_jadwal }}</td>
+                    <td>{{ item.hari }}</td>
+                    <td>{{ item.jam_awal }}</td>
+                    <td>{{ item.jam_akhir }}</td>
+                    <td>{{ item.kelas }}</td>
+                    <td>{{ item.nama_guru }}</td>
+                    <td>{{ item.nama_mapel }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
